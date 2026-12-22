@@ -4,10 +4,10 @@ Thank you for your interest in contributing to votemap! We welcome contributions
 
 ## Getting started
 
-1. Fork the repository and create a branch from `main` named using the pattern `feat/short-description` or `fix/short-description`.
+1. Fork the repository and create a branch from `votemap.net.dev` named using the pattern `feat/short-description` or `fix/short-description`.
 2. Run the project locally (see `README.md`) and make your changes.
 3. Add tests and documentation when reasonably possible.
-4. Open a pull request against `main` with a clear description and link to any related issue.
+4. Open a pull request against `votemap.net.dev` with a clear description and link to any related issue.
 
 ## Branching & PR guidelines
 
