@@ -2,8 +2,7 @@
 
 import { Box, Stack } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
-import { ExpandedTweet } from '@/components/landing/ExpandedTweet'
-import { REPLY_TWEET_ID, ReplyTweet } from '@/components/landing/ReplyTweet'
+import { FounderTweet, type FounderTweetData } from '@/components/landing/FounderTweet'
 import 'react-tweet/theme.css'
 
 const MotionBox = motion(Box)
@@ -14,11 +13,32 @@ const MotionBox = motion(Box)
  * 2. Belief — builders decide the future, not billionaires
  * 3. Vision — tech democratized fame & riches, not yet power
  */
-const TWEET_IDS = [
-    '2024186960454021466',
-    REPLY_TWEET_ID,
-    '2086102002241540162',
-] as const
+const TWEETS: FounderTweetData[] = [
+    {
+        id: '2024186960454021466',
+        createdAt: '2026-02-18T18:19:13.000Z',
+        text: 'these billionaires are controlling the game of life\n\ni want in',
+        selfReplyToId: '2024185103442710628',
+    },
+    {
+        id: '1981345640308191638',
+        createdAt: '2025-10-23T13:03:06.000Z',
+        text: 'the future is decided by builders, not billionaires',
+        parent: {
+            url: 'https://x.com/WiseMadC/status/1981254580403917020',
+            name: 'MadC',
+            handle: '@WiseMadC',
+            avatar: '/images/avatar-wisemadc.jpg',
+            text: 'Thats utopia and you are truly naive if you think the elites will ever let that happen.',
+        },
+    },
+    {
+        id: '2086102002241540162',
+        createdAt: '2026-08-08T14:47:29.000Z',
+        text: "since the dawn of time, humans have craved fame, riches, and power\n\nif you see tech in a positive lens, it has democratized most of these things\n\ne.g:\nfame - social media\nriches - access to world-wide audience\npower - ? cancel culture?\n\nbut it hasn't quite democratized power, the last desire reserved for the rich\n\nwith @vote_map, that changes\n\ndemocratize everything",
+        selfReplyToId: '2084791168651469115',
+    },
+]
 
 interface TweetEmbedsProps {
     effectsEnabled?: boolean
@@ -36,9 +56,9 @@ export const TweetEmbeds = ({ effectsEnabled = true }: TweetEmbedsProps) => {
             px={0}
             textAlign="start"
         >
-            {TWEET_IDS.map((id, index) => (
+            {TWEETS.map((tweet, index) => (
                 <MotionBox
-                    key={id}
+                    key={tweet.id}
                     w="full"
                     initial={effectsEnabled ? { opacity: 0, y: 28, scale: 0.98 } : false}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -81,7 +101,7 @@ export const TweetEmbeds = ({ effectsEnabled = true }: TweetEmbedsProps) => {
                             : undefined,
                     }}
                 >
-                    {id === REPLY_TWEET_ID ? <ReplyTweet /> : <ExpandedTweet id={id} />}
+                    <FounderTweet data={tweet} />
                 </MotionBox>
             ))}
         </Stack>
