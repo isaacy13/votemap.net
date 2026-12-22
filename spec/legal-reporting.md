@@ -4,6 +4,45 @@ Research only. Dated 2026-10-07. Not legal advice. Not a lock. Not solved v0. Th
 
 Sources are IRS, FinCEN, OFAC, Coinbase, or a state statute or tax letter, read for this note. Where a 2026 figure could not be verified, the figure is omitted.
 
+## Locked-vault answer (proposed 2026-12-22, not approved)
+
+Proposed by the tax-forms thread for Isaac’s approval. Not legal advice. It replaces nothing below; the sections below are the research it rests on. Facts it assumes: the PotVault (requirements item 11), the pledger’s own wallet sends every pay, VoteMap’s signer must approve each pay, no fee on pays (item 10, pricing still open), all users and payees are Coinbase US.
+
+**Answer: build no tax step for launch. Put a tax notice in the terms. Ask counsel question 6 on the vault facts. Keep the W-9 gate below written as the fallback.** Reason: on these facts VoteMap is probably not the payor, and building the gate early adds the very oversight that would make it one.
+
+| Form | On the vault facts | Why |
+| --- | --- | --- |
+| 1099-NEC / MISC ($2,000 per payee per year from 2026) | Probably not VoteMap | The pledger’s USDC, sent by the pledger’s wallet, with no fee. The counter-argument is the signer’s rules as “oversight” under 26 CFR 1.6041-1(e). That is the question for counsel. |
+| 1099-K (over $20,000 and over 200 pays) | Unlikely | A TPSO needs a guarantee of payment to the payee. Each pledger may decline, so VoteMap guarantees nothing. |
+| 1099-DA | Unlikely | The surviving rule covers brokers that take possession. The vault has no owner and VoteMap has no key that moves USDC. |
+| Shop goods | Not NEC | Merchandise is out of section 6041 (26 CFR 1.6041-3(c)). Only the 1099-K test applies, above. |
+
+**What tips the answer toward “VoteMap is the payor”.** A percentage fee on pays (an economic interest, and a marketplace look for 1099-K). A guarantee that a payee gets paid. Any VoteMap key that can move or hold back USDC. If the pricing or licensing decision adds any of these, this answer must be redone.
+
+**Hard limit, stated plainly.** The vault cannot withhold. If counsel says VoteMap is the payor, a payee over the threshold with no valid TIN must have 24% held back, and the payor is liable for tax it should have withheld (counsel to confirm). No design pays that payee and complies. The only compliant move is to refuse the pay.
+
+**Exposure if launch goes ahead and counsel later says a form was owed.** Late information returns (a per-form penalty) plus up to 24% of reportable pays to payees with no TIN. The $250,000 vault cap bounds the second part.
+
+**Terms notice (launch, either way).**
+
+- Money you receive may be taxable income. VoteMap does not send you a tax form unless the law requires it, and does not report it for you.
+- If you pay someone as part of your business, any tax form you owe them is yours to file. VoteMap shows you their handle and wallet only.
+- A pay with nothing in return may be a gift; any gift-tax filing is yours.
+- Refunds of your own locked money are not income.
+
+**Fallback if counsel says VoteMap must file (the W-9 gate).** Built only on that answer.
+
+- The signer keeps each payee account’s calendar-year total, summed over every pay VoteMap signed to any of that account’s wallets, from all payers. Pays that name a physical product do not count toward the NEC/MISC total; they count only toward the 1099-K test.
+- A pay that would bring the total to the threshold is refused until a W-9 is on file. The payer sees “this payee must add tax info first”; the money stays in the deposit, payable to anyone else until expiry, then refundable as usual.
+- The payee is asked for the W-9 early, at 75% of the threshold.
+- The W-9 goes through a 1099 vendor that runs IRS TIN matching and files the forms. VoteMap stores only “W-9 on file” and the vendor’s reference. No name or TIN in VoteMap’s database, never on-chain (item 28).
+- A TIN mismatch notice from the IRS stops further pays to that payee until a corrected W-9 is on file, because the vault cannot backup-withhold.
+- Cost: a few dollars per form at the vendor, paid only for payees who cross the line.
+
+**If the licensing decision moves to the on-chain payee register** (VoteMap approves no pays), the payor argument gets much weaker, but the gate above stops working, because no signer can refuse the pay that crosses the line. Two compliant fallbacks then: a W-9 at listing for every payee, or a “W-9 on file” flag on each register entry, with the vault itself summing each payee account’s calendar-year total and refusing a pay to an unflagged payee that would cross the threshold (VoteMap sets the flag and the threshold, which is inflation-indexed from 2027; the register would also need the physical-product mark so goods are left out). The flag is public on-chain: it shows that a payee gave a TIN, nothing more.
+
+**What stays open.** Counsel’s answer to question 6. State information-return rules (not verified). Whether a pledger who pays in a trade or business files on the payee (the payer’s duty, covered by the notice).
+
 ## The money this is about
 
 Users stake their own USDC into one VoteMap factory on Base. A disperse takes a fee (1.5% to treasury). Shop redeem and a public claim release USDC to a different person. Early leave and expiry can send leftover back to the staker. VoteMap does not collect a legal name or a TIN. The money path is Coinbase-only (EAS, US). Coinbase does not attest legal name. v0 is not a tax product: no sales-tax calculator and no shipping tax. The question is what the law requires anyway.
