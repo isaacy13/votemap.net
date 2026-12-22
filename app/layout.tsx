@@ -172,7 +172,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // next-themes sets the theme class on <html> before React hydrates
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
