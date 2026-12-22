@@ -9,14 +9,14 @@ import 'react-tweet/theme.css'
 const MotionBox = motion(Box)
 
 /**
- * Narrative order (chronological story arc):
- * 1. Belief — builders decide the future, not billionaires
- * 2. Problem / ambition — billionaires control the game; want in
+ * Narrative order (story arc):
+ * 1. Problem / ambition — billionaires control the game; want in
+ * 2. Belief — builders decide the future, not billionaires
  * 3. Vision — tech democratized fame & riches, not yet power
  */
 const TWEET_IDS = [
-    REPLY_TWEET_ID,
     '2024186960454021466',
+    REPLY_TWEET_ID,
     '2086102002241540162',
 ] as const
 
