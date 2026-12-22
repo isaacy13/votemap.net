@@ -198,7 +198,7 @@ Locked with Isaac, 2026-09-26 (credits + vest ≤365d 2026-09-28; bio bind 2026-
         1. A pledge is not an offer, promise, or contract to pay anyone. It creates no right to payment for any user.
         2. Each pledger alone decides whether to pay, whom, and how much. Money not paid goes back to the pledger at the expiry they chose, and cannot come back earlier.
         3. Posting a claim, or doing the work, gives no right to any pledged money, from a pledger or from VoteMap.
-        4. VoteMap is not a party to any pledge or pay. Its software checks only that a payee is eligible (verified, not a public official, not linked to the pledger, pot not stopped). It does not judge whether work was done, and it cannot take or move pledged money.
+        4. VoteMap is not a party to any pledge or pay. Its software applies the eligibility and safety checks described in these terms and its published rules (such as a verified payee who is not a public official or linked to the pledger, and a pot that is not stopped). It does not judge whether work was done, and it cannot take or move pledged money.
         5. Pledges are not donations and are not tax-deductible. Public officials, candidates, their staff and family, and campaigns cannot be paid, and votemap may not be used to offer them anything.
         6. A tip to VoteMap is optional, separate from the pay, and changes nothing about who gets paid.
         7. Anything a pledger promises in their own words, on votemap or elsewhere, is their own promise, not VoteMap’s.
