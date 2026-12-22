@@ -39,7 +39,7 @@ Proposed by the tax-forms thread for Isaac’s approval. Not legal advice. It re
 - A TIN mismatch notice from the IRS stops further pays to that payee until a corrected W-9 is on file, because the vault cannot backup-withhold.
 - Cost: a few dollars per form at the vendor, paid only for payees who cross the line.
 
-**If the licensing decision moves to the on-chain payee register** (VoteMap approves no pays), the payor argument gets much weaker, but the gate above stops working, because no signer can refuse the pay that crosses the line. Then the only compliant fallback is a W-9 at listing for every payee. No lighter design exists for that case.
+**If the licensing decision moves to the on-chain payee register** (VoteMap approves no pays), the payor argument gets much weaker, but the gate above stops working, because no signer can refuse the pay that crosses the line. Two compliant fallbacks then: a W-9 at listing for every payee, or a “W-9 on file” flag on each register entry, with the vault itself summing each payee account’s calendar-year total and refusing a pay to an unflagged payee that would cross the threshold (VoteMap sets the flag and the threshold, which is inflation-indexed from 2027; the register would also need the physical-product mark so goods are left out). The flag is public on-chain: it shows that a payee gave a TIN, nothing more.
 
 **What stays open.** Counsel’s answer to question 6. State information-return rules (not verified). Whether a pledger who pays in a trade or business files on the payee (the payer’s duty, covered by the notice).
 
