@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ votemap.net.dev ]
   pull_request:
-    branches: [ main ]
+    branches: [ votemap.net.dev ]
 
 permissions:
   contents: read
