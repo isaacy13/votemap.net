@@ -145,7 +145,7 @@ flowchart TB
 
   subgraph base ["Base"]
     EAS["Coinbase EAS US · payer and payee"]
-    Router["PotVault · no owner · no admin key<br/>deposit → locked · pay → payee<br/>expiry → back to pledger · tip → treasury"]
+    Router["PotVault · no owner · no admin key<br/>deposit → locked · pay → payee<br/>expiry → back to pledger · never pays VoteMap"]
     EAS --> Router
   end
 
@@ -153,7 +153,7 @@ flowchart TB
   Wallet -->|deposit or pay tx| Router
   Router -->|events| Indexer
   Indexer -->|refund after expiry| Router
-  Fees["No fees · optional tip at pay"]
+  Fees["No fees · optional tip on the website, outside the vault"]
 
   classDef grey fill:#f3f4f6,stroke:#9ca3af,color:#374151
   classDef warn fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
