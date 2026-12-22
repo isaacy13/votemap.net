@@ -82,7 +82,7 @@ Locked with Isaac, 2026-09-26 (credits + vest ≤365d 2026-09-28; bio bind 2026-
 11. **PotVault.** One immutable contract on **Base**: no owner, no admin key, no pause, no upgrade, no fee switch. It holds deposits keyed by (wallet, potId) with amount and expiry, and used nonces. Events: `Deposited(potId, wallet, amount, expiry, fromCountry)`, `Paid(potId, from, to, amount, tip, productId, fromCountry)`, `Refunded(potId, wallet, amount)`. `potId` = `keccak256("network:postId")` (item 23). No new contract per issue. A new rule ships as a new vault address; old deposits stay in the old vault, payable until their expiry and refundable after it.
     - **Two signer addresses** are fixed at deploy (KMS primary, separate cold backup); a pay or deposit needs a signature from either. Losing one key never strands deposits, and losing both only delays payouts until the expiry refund, which needs no signer.
     - **Caps, because it now holds money (v0):** at most **$5,000 per deposit** and **$250,000 in the vault**, enforced in bytecode. Higher caps ship as a new, re-audited vault. An outside audit of the vault before launch is required, not optional.
-    - USDC sent straight to the vault outside a deposit is not anyone’s deposit; the treasury can sweep only the amount above the sum of open deposits, which the vault tracks.
+    - **No sweep.** USDC sent straight to the vault outside a deposit belongs to nobody and stays stuck; no function can move it (2026-12-22 draft, [money-transmission](./money-transmission.md)). The vault still tracks the sum of open deposits for the total cap. The vault has no payable function, so ETH sent to it reverts.
 
 ## Country (Coinbase, not a form field)
 
@@ -153,6 +153,7 @@ Locked with Isaac, 2026-09-26 (credits + vest ≤365d 2026-09-28; bio bind 2026-
 - `refund` before the expiry, or to any address other than the depositing wallet
 - `tip` from anywhere but `msg.sender`’s wallet; `tip` is in the signed struct
 - one `to` per call; no loops over payees
+- any transfer of USDC out of the vault except a pay to `to` or a refund to the depositing wallet (there is no sweep, rescue, or treasury function)
 
 **Cannot live in bytecode:** Google/Apple session, votemap handle, Face ID, same-account mapped-wallet graph, 24-hour payout-wallet age, HTTP canonicalize/oEmbed, shop address/website, merchant eligibility, **shop products**, public page links, claims, declines, follow-through, **browse index**, **social → votemap → wallet payee lookup**, public-official block (item 27), **named trail** (wallet → votemap username → bound socials). Direct Remix skips biometrics **and** has no votemap sig, so a deposit or pay through the vault reverts. Users can still send USDC to anyone directly; that is their own transfer and is not a votemap pay.
 
