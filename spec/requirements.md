@@ -165,11 +165,21 @@ Locked with Isaac, 2026-09-26 (credits + vest ≤365d 2026-09-28; bio bind 2026-
 
 ## Where the money went
 
-26. **v0:** he can see where the money went. The trail reads as votemap names — **`@isaac` paid `@grok`** — not only tx hashes. Map **wallet → votemap username**, and through that username to **bound Instagram / X / Threads / TikTok**. **Basescan** stays as the raw link for pays. No privacy hide.
+26. **v0:** he can see where the money went. The trail reads as votemap names — **`@isaac` paid `@grok`** — not only tx hashes. Map **wallet → votemap username**, and through that username to **bound Instagram / X / Threads / TikTok**. **Basescan** stays as the raw link for pays. Payers may show as **anonymous pledger** (below); payees are always named.
 
     **Minimal (least to operate):** rows come from the vault’s events (`Deposited`, `Paid`, `Refunded`), so a row exists only after the transaction is on Base; a reverted one never shows. Decline rows come from the stored wallet-signed messages. Each row: action (`pledge` / `pay` / `refund` / `decline`), from votemap handle, to votemap handle (pay only), amount, pot, tx hash. Handles are the **names at that moment**. The row also stores the payee’s social @ and platform account id at that moment, so a later rebind never rewrites an old pay (2026-10-22). The page lists those rows and **shows the action label**. The hash links to **Basescan**. The indexer reads only the vault’s own events, plus the round-trip check. No archive node, no general USDC indexer, no hop explorer. Bound Instagram / X / Threads / TikTok come from the account lookup we already need for pay.
 
     If the from or to wallet has no votemap account, that hop is marked **unknown hands** (show the address, never a fake name). The point is scrutiny: the reader can see money passed through hands not registered with votemap.
+
+    **Anonymous payers (v0, 2026-12-22).** A pledger can show as **anonymous pledger** instead of their handle. This is a pseudonym, not anonymity: it hides the name on votemap pages only. The wallet and its whole history stay public on Basescan.
+    - **Whole account, chosen before the first deposit.** The app asks once, with nothing pre-selected: named or anonymous. The choice covers every wallet the account maps and every row (pledge, pay, refund, decline). Never per pot or per pay: one named row from a wallet would expose every row from that wallet.
+    - **What shows.** Rows read **anonymous pledger `0x12…ab`** (the wallet, which the tx hash already exposes). No public page and no socials. The account’s follow-through record shows on a page for that pseudonym, listing all its wallets together, since one shared record would link them anyway. The payee and their notifications see the same label. This differs from **unknown hands**, which means the wallet has no votemap account.
+    - **Never a payee.** An anonymous account cannot claim, run a shop, or be picked. To do any of those it goes named first.
+    - **One way only.** Anonymous → named works any time and names every past row of the account (the wallets already tie them together). Named → anonymous is refused: earlier rows are public and copied, so hiding them would only mislead the user. A wallet that ever appeared under a name stays named.
+    - **Declines** from an anonymous account show the preset reason only, no free text, so the label cannot be used to harass a payee.
+    - **Nothing else changes.** Linked accounts, self-pay refusal, round trips, payer counts, concentration, and expected payout all run on the private account, so an anonymous account counts exactly like a named one (item 10). Published declines carry the wallet, not the handle.
+    - **The app says at the choice:** every pledge and pay from your wallet stays public on Basescan; VoteMap (login, phone, wallets) and Coinbase (your ID) know who you are and answer legal process; a leak of VoteMap’s database would expose the link; fund this wallet straight from Coinbase, and never use it anywhere public (an ENS name, a post, another app).
+    - **Cost:** one account flag and a label in the trail lookup. No contract change.
 
 
     There is **no trail score** (dropped 2026-10-19: every wallet that can pledge, pay, or be paid is a votemap wallet, so it was always about 100%). Off-platform hops (USDC moves through other wallets after a pay) are not shown. Seeing those is the general explorer — later, not solved.
