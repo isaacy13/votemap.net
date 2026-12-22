@@ -21,3 +21,5 @@ v0 locks pledges in the PotVault until the pledger’s expiry (2026-10-23), with
 v0: named who-paid-whom ([requirements](./requirements.md) item 26). Rows are **pledge**, **pay**, and **refund** (from the vault’s events, only after the tx is on Base) and **decline** (from signed messages), with the **action label**. Handles are the names at that moment. Hash links **Basescan**. No-account hop is **unknown hands** (address, never a fake name). No trail score. Off-platform hops are not shown. Bound IG / X / Threads / TikTok from the pay lookup. No archive node, no general USDC indexer. That named view is **v0**, not later.
 
 Later: a general in-app hop explorer **beyond** those hops (USDC that left votemap). Not solved.
+
+Later: **paying a government body** (a city, school district or agency that carries out a project; it needs a wallet that passes the Coinbase check) and **campaign pledges** (needs a registered PAC, donor reporting and limits; a separate product). Not v0 ([requirements](./requirements.md) item 27, 2026-12-07).
