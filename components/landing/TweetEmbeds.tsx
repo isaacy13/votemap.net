@@ -3,16 +3,19 @@
 import { Box, Stack } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
 import { ExpandedTweet } from '@/components/landing/ExpandedTweet'
+import { REPLY_TWEET_ID, ReplyTweet } from '@/components/landing/ReplyTweet'
 import 'react-tweet/theme.css'
 
 const MotionBox = motion(Box)
 
 /**
  * Narrative order (chronological story arc):
- * 1. Problem / ambition — billionaires control the game; want in
- * 2. Vision — tech democratized fame & riches, not yet power
+ * 1. Belief — builders decide the future, not billionaires
+ * 2. Problem / ambition — billionaires control the game; want in
+ * 3. Vision — tech democratized fame & riches, not yet power
  */
 const TWEET_IDS = [
+    REPLY_TWEET_ID,
     '2024186960454021466',
     '2086102002241540162',
 ] as const
@@ -78,7 +81,7 @@ export const TweetEmbeds = ({ effectsEnabled = true }: TweetEmbedsProps) => {
                             : undefined,
                     }}
                 >
-                    <ExpandedTweet id={id} />
+                    {id === REPLY_TWEET_ID ? <ReplyTweet /> : <ExpandedTweet id={id} />}
                 </MotionBox>
             ))}
         </Stack>
