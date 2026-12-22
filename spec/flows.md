@@ -6,7 +6,7 @@ Checked against [requirements](./requirements.md) — **v0 only**. Later (not so
 - System flow diagram: the PNG is not in this repo. The mermaid under section 2 is the text.
 - [where shop USDC goes](#where-shop-usdc-goes)
 
-**Locked pot (2026-10-23).** A pledge locks USDC in the **PotVault**, an immutable contract VoteMap cannot move money out of. Locked money goes only to a payee the pledger picks, or back to the pledger at the expiry they chose; no early exit. **Fees:** **none** on deposit, pay, or refund; optional tip to votemap from the wallet at pay. **Pay picker** = verified social @ → confirm → **payout wallet**. Public officials cannot be paid ([requirements](./requirements.md) item 27).
+**Locked pot (2026-10-23).** A pledge locks USDC in the **PotVault**, an immutable contract VoteMap cannot move money out of. Locked money goes only to a payee the pledger picks, or back to the pledger at the expiry they chose; no early exit. **Fees:** **none** on deposit, pay, or refund; optional tip to votemap on the website only, a separate wallet transfer. **Pay picker** = verified social @ → confirm → **payout wallet**. Public officials cannot be paid ([requirements](./requirements.md) item 27).
 
 ## 1. User flow
 
@@ -26,7 +26,7 @@ Checked against [requirements](./requirements.md) — **v0 only**. Later (not so
 
 **Claim:** a verified-bind account posts “I did this” on a pot, with a link.
 
-**Pay:** pick a claimant or a **verified social @** (not votemap @) → reverse lookup votemap account → **confirm** (social @, muted votemap @, wallet, Coinbase country) → one transaction: the amount from the voter’s locked deposit (or straight from the wallet if they have none on that pot) to the **payout wallet**, plus an optional tip to votemap from the wallet. Unbound / unverified social cannot be a dest. Pays count toward the voter’s **follow-through**, whoever they pay. A pledger who thinks the work is not done (or not what they wanted) can **decline** publicly instead; the money still returns at the expiry.
+**Pay:** pick a claimant or a **verified social @** (not votemap @) → reverse lookup votemap account → **confirm** (social @, muted votemap @, wallet, Coinbase country) → one transaction: the amount from the voter’s locked deposit (or straight from the wallet if they have none on that pot) to the **payout wallet**. No tip in the pay (the tip is website-only). Unbound / unverified social cannot be a dest. Pays count toward the voter’s **follow-through**, whoever they pay. A pledger who thinks the work is not done (or not what they wanted) can **decline** publicly instead; the money still returns at the expiry.
 
 **Where the money went (v0):** rows are **pledge** / **pay** / **refund** (from the vault’s events, only once on Base) and **decline** (from signed messages): action, from votemap handle, to votemap handle, amount, pot, tx hash. Handles are the names at that moment. The page lists those rows and **shows the action label**. Hash links **Basescan**. No-account hop is **unknown hands** (address, never a fake name). No trail score. Off-platform hops are not shown (general explorer, later). Bound IG / X / Threads / TikTok from the pay lookup. Reads **`@isaac` paid `@grok`**. No archive node, no general USDC indexer. No privacy hide.
 
@@ -145,7 +145,7 @@ flowchart TB
 
   subgraph base ["Base"]
     EAS["Coinbase EAS US · payer and payee"]
-    Router["PotVault · no owner · no admin key<br/>deposit → locked · pay → payee<br/>expiry → back to pledger · tip → treasury"]
+    Router["PotVault · no owner · no admin key<br/>deposit → locked · pay → payee<br/>expiry → back to pledger"]
     EAS --> Router
   end
 
@@ -153,7 +153,7 @@ flowchart TB
   Wallet -->|deposit or pay tx| Router
   Router -->|events| Indexer
   Indexer -->|refund after expiry| Router
-  Fees["No fees · optional tip at pay"]
+  Fees["No fees · optional tip on the website, wallet → treasury"]
 
   classDef grey fill:#f3f4f6,stroke:#9ca3af,color:#374151
   classDef warn fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
