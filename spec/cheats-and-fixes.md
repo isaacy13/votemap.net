@@ -32,7 +32,7 @@ Do **not** reopen fees for this.
 | Squat votemap `@nike` | FCFS. It’s their handle. Does **not** confer IG `@nike`. Not the pay picker. |
 | Squat the real social | The bind: X post or Instagram bio with `votemap/@handle` or `votemap.net/handle`, or TikTok / Threads OAuth. Then they can be a **pay picker**. One social @ → one votemap account. No comment fallback. |
 | Pay picker vs chain dest | Picker **is** the verified social @. Chain dest is the **claimed wallet**. Unbound / unverified cannot be picked. |
-| Fake pot size | Pots show **locked** USDC: money actually deposited in the vault and not yet paid out, with each deposit’s expiry. |
+| Fake pot size | Pots show **pledged** USDC (worded as in [requirements](./requirements.md) item 29): money actually deposited in the vault and not yet paid out, with each deposit’s expiry. |
 | Pledge, claim, and pay abuse | See [Incentive scenarios](#incentive-scenarios) below. |
 | Signature replay | A deposit or pay sig names payer (`msg.sender`), nonce, deadline, chainId, and vault. Works once. A stolen votemap key cannot move anyone else’s USDC. |
 | Stuck exits | Nothing is held, so nothing can be stuck. One payee per pay; a blacklisted payee fails only that pay. |
@@ -50,7 +50,7 @@ Do **not** reopen fees for this.
 
 | You do | Result |
 | --- | --- |
-| Pledge $100 on a post, 180-day expiry | One deposit tx (cents of gas). $100 leaves your wallet and is locked in the vault. Pot shows $100 locked until that date |
+| Pledge $100 on a post, 180-day expiry | One deposit tx (cents of gas). $100 leaves your wallet and is locked in the vault. Pot shows “$100 pledged · each pledger decides” until that date |
 | Pay $50 to A day 1, $25 to B day 2 | Two txs from your deposit. A gets $50, B gets $25. $25 stays locked |
 | Buy a $20 listed product at shop C | One tx from the deposit (or your wallet): C gets $20. Final |
 | Want the $25 back early | Not possible. It returns at day 180 |
@@ -88,7 +88,7 @@ Swept 2026-10-22, redone 2026-10-23 for the locked pot. Rules: [requirements](./
 | --- | --- | --- | --- |
 | 14 | One whale looks like a crowd | Solved | Concentration (top person’s share of locked) on every pot. |
 | 15 | Whale decides the outcome for everyone | Solved | No pot-level vote. Each record depends only on that pledger’s own acts. |
-| 16 | Lock money, then let it all return without paying anyone | Bounded | Allowed by design (Isaac chose “locked till expiry” over forced payout). The solver knew the money was real until that date; the record shows it as silent and it cuts reliability in expected payout. |
+| 16 | Lock money, then let it all return without paying anyone | Bounded | Allowed by design (Isaac chose “locked till expiry” over forced payout). The solver knew the money was real until that date; the record shows it as silent and it cuts reliability in likely-to-be-paid estimate. |
 | 17 | Honest “not done” or “not what I wanted” looks like ghosting | Solved | Decline with a preset reason; shown as declined, not silent. Taste is respected. |
 | 18 | Paid in cash or off-platform, looks silent | Solved | Decline reason “paid outside votemap”: shown honestly, not counted as paid. |
 | 19 | Pay $1 of $1,000 to look paid | Solved | Everything is in dollars: $1 paid, $999 silent or declined. |

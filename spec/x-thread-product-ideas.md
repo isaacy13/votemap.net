@@ -60,6 +60,8 @@ Loose piles from the thread. Many contradict each other; that is the point of th
 
 ### 1. Outcome-conditioned money (“legalize bribery”)
 
+> **Ruled out as wording (proposed 2026-12-22).** votemap does not use this slogan anywhere and never pays officials, candidates, or campaigns ([requirements](./requirements.md) items 27 and 29). The quotes below are history from the thread.
+
 The spine. Voters put money on issues; solvers get it when voters agree the work is done. Politicians get paid when a bill actually passes / campaign promises are kept. Donations stay closed unless the entity answers “what did you get done this month?” Tiered payouts are floated (10% agree → $1, 20% → $10, “decided by voter”). Escrow comes up so entities cannot grab capital and vanish.
 
 ### 2. Transparency, crypto, “under the table”
