@@ -116,5 +116,5 @@ Swept 2026-10-22, redone 2026-10-23 for the locked pot. Rules: [requirements](./
 | 36 | A friend pays the payee anonymously so readers can’t see the friendship | Bounded | Same as 22: the rules run on private links, and readers still see payee age, payer count, and the no-claim label. Spotting a known friend by name is lost. |
 | 37 | Ghost on a named record, then start over anonymous | Solved | Named → anonymous is refused and the record stays with the account. A second account is the same attack named or not (20); a new account starts at the average (25, 26). |
 | 38 | Harass a payee through anonymous decline text | Solved | Anonymous declines show the preset reason only. |
-| 39 | Whale hides behind the label | Solved | Concentration (14) counts the person, named or not. |
+| 39 | Whale hides behind the label | Bounded | Concentration (14) counts linked accounts as one, named or not. A person with up to 3 unlinked accounts (own phone, login, and badged wallet each) splits either way; the label only stops readers spotting them by name. An anonymous payer is not proven to be a distinct person. |
 | 40 | Unmask an anonymous payer | **No fix** | Funding traced from a public wallet, a VoteMap database leak, or legal process to VoteMap or Coinbase all reveal the person. Bounded: the app says so at the choice and tells them to fund from Coinbase. |
