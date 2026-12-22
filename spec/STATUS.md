@@ -7,6 +7,8 @@
 
 - [ ] [Production PR](https://github.com/isaacy13/votemap.net/pull/102) — public profile on `e4b18d6`; CI green
 
+- [ ] Before build (2026-12-22, proposed): run every bind and snapshot read (X oEmbed, TikTok and Threads user info, and Instagram oEmbed if Meta approves it) from the production fetcher’s IP addresses for 7 days and record the success rate. A network below 95% does not launch.
+
 ## Unfinished
 
 - [x] [Requirements](requirements.md) — shop website https, same host, IP allowed if it stays put
