@@ -17,6 +17,9 @@
 - [x] [Flows](flows.md) — shop credit diagram is in Where shop USDC sits
 - [x] [Requirements](requirements.md) — docs match; shop catalog, bio only, labelled trail
 
+- [ ] Meta app review (isaac): `threads_basic` and Meta oEmbed Read; needs business verification of a legal entity and a working login demo
+- [ ] TikTok app review (isaac): Login Kit with `user.info.basic` and `user.info.profile`; needs a working login demo, privacy policy and terms URLs
+
 ## Solved
 
 - [x] [Known accepted risks](accepted-risks.md) — unverified address, 60-day lag, sanctions delay
